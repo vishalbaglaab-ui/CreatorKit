@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+/* ----------------------------------------------------------------------------
+   CreatorKit.Link — dynamic theming
+   Palette + typography are driven by data-attributes set on the themed root.
+   Components read the --ck-* custom properties (e.g. bg-[var(--ck-primary)]).
+---------------------------------------------------------------------------- */
+
+:root {
+  --ck-bg: #f8fafc;
+  --ck-surface: #ffffff;
+  --ck-surface-2: #f1f5f9;
+  --ck-border: #e2e8f0;
+  --ck-text: #0f172a;
+  --ck-text-muted: #64748b;
+  --ck-primary: #475569;
+  --ck-primary-fg: #ffffff;
+  --ck-primary-soft: #e2e8f0;
+  --ck-accent: #6366f1;
+  --ck-ring: #94a3b8;
+  --ck-font: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* --- Palettes ------------------------------------------------------------ */
+[data-palette='slate'] {
+  --ck-bg: #f8fafc;
+  --ck-surface: #ffffff;
+  --ck-surface-2: #f1f5f9;
+  --ck-border: #e2e8f0;
+  --ck-text: #0f172a;
+  --ck-text-muted: #64748b;
+  --ck-primary: #334155;
+  --ck-primary-fg: #ffffff;
+  --ck-primary-soft: #e2e8f0;
+  --ck-accent: #6366f1;
+  --ck-ring: #94a3b8;
+}
+[data-palette='sunset'] {
+  --ck-bg: #fff7ed;
+  --ck-surface: #ffffff;
+  --ck-surface-2: #ffedd5;
+  --ck-border: #fed7aa;
+  --ck-text: #431407;
+  --ck-text-muted: #9a6a4a;
+  --ck-primary: #ea580c;
+  --ck-primary-fg: #ffffff;
+  --ck-primary-soft: #ffedd5;
+  --ck-accent: #f97316;
+  --ck-ring: #fb923c;
+}
+[data-palette='emerald'] {
+  --ck-bg: #f0fdf4;
+  --ck-surface: #ffffff;
+  --ck-surface-2: #dcfce7;
+  --ck-border: #bbf7d0;
+  --ck-text: #052e16;
+  --ck-text-muted: #4d7c5a;
+  --ck-primary: #059669;
+  --ck-primary-fg: #ffffff;
+  --ck-primary-soft: #d1fae5;
+  --ck-accent: #10b981;
+  --ck-ring: #34d399;
+}
+[data-palette='ocean'] {
+  --ck-bg: #f0f9ff;
+  --ck-surface: #ffffff;
+  --ck-surface-2: #e0f2fe;
+  --ck-border: #bae6fd;
+  --ck-text: #082f49;
+  --ck-text-muted: #4a7a9a;
+  --ck-primary: #0284c7;
+  --ck-primary-fg: #ffffff;
+  --ck-primary-soft: #e0f2fe;
+  --ck-accent: #0ea5e9;
+  --ck-ring: #38bdf8;
+}
+[data-palette='orchid'] {
+  --ck-bg: #faf5ff;
+  --ck-surface: #ffffff;
+  --ck-surface-2: #f3e8ff;
+  --ck-border: #e9d5ff;
+  --ck-text: #3b0764;
+  --ck-text-muted: #8a6aa8;
+  --ck-primary: #9333ea;
+  --ck-primary-fg: #ffffff;
+  --ck-primary-soft: #f3e8ff;
+  --ck-accent: #a855f7;
+  --ck-ring: #c084fc;
+}
+
+/* --- Typography --------------------------------------------------------- */
+[data-font='inter'] { --ck-font: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+[data-font='georgia'] { --ck-font: Georgia, 'Times New Roman', serif; }
+[data-font='outfit'] { --ck-font: 'Outfit', ui-sans-serif, system-ui, sans-serif; }
+[data-font='mono'] { --ck-font: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace; }
+
+html, body, #root { height: 100%; }
+body { margin: 0; }
+
+.ck-scope {
+  font-family: var(--ck-font);
+  color: var(--ck-text);
+}
+
+/* Marquee animation for the "Trusted By" logo strip */
+@keyframes ck-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ck-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ck-marquee 28s linear infinite;
+}
+.ck-marquee:hover .ck-marquee-track { animation-play-state: paused; }
+
+/* Live feed pulse */
+@keyframes ck-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.ck-live-dot { animation: ck-pulse 1.6s ease-in-out infinite; }
+
+/* Thin scrollbars inside scroll regions */
+.ck-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.ck-thin::-webkit-scrollbar-thumb { background: var(--ck-border); border-radius: 9999px; }
+.ck-thin::-webkit-scrollbar-track { background: transparent; }
